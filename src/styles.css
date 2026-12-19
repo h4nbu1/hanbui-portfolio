@@ -130,7 +130,7 @@ strong, b, th { font-weight: 400; }
 .about-top { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--pad); align-items: start; }
 .about-statement { grid-column: 1 / span 2; max-width: 32em; margin-bottom: 40px; }
 .about-photo { grid-column: 4; grid-row: 1 / span 2; }
-.about-photo img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--tone); }
+.about-photo img { width: 100%; height: auto; display: block; background: var(--tone); }
 .facts { grid-column: 1 / span 2; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--pad); }
 .facts dt { color: var(--muted); font-weight: 400; margin-bottom: 4px; }
 .facts a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
