@@ -4,7 +4,7 @@
 export const profile = {
   name: 'Han Bui',
   email: 'buingochan0808@gmail.com',
-  photo: { src: '/about/han.jpg', w: 840, h: 1050, alt: 'Black and white portrait of Han Bui in a helmet on a Saigon street at night' },
+  photo: { src: '/about/han.jpg', w: 1000, h: 1250, alt: 'Black and white portrait of Han Bui' },
   phone: '(+84) 933 070 834',
   tel: '+84933070834',
   city: 'Saigon, Vietnam',
