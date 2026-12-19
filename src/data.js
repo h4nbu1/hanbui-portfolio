@@ -58,7 +58,7 @@ export const projects = [
     kind: 'Brand and website visual direction',
     year: '2026',
     status: 'live',
-    preview: { src: '/work/controla/i14.svg', w: 1687, h: 1665, pos: '50% 50%' },
+    preview: { src: '/work/controla/thumb.jpg', w: 1752, h: 2336, pos: '50% 50%' },
     lede: 'Visual direction and an illustration set for Controla, a Swedish cybersecurity platform for small businesses without an IT team.',
     role: 'Design consultant, brand and website visual direction, illustration',
     layout: 'wide',
