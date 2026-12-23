@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import Lenis from 'lenis'
-import { asset } from '../asset.js'
+import { asset, small } from '../asset.js'
 import { gsap, T_MORPH } from '../motion.js'
 import Reveal, { RevealCtx } from './Reveal.jsx'
 import Lines from './Lines.jsx'
@@ -15,6 +15,8 @@ const makeLayer = (im, rect) => {
   const d = document.createElement('div')
   d.className = 'morph-layer'
   Object.assign(d.style, { top: rect.top + 'px', left: rect.left + 'px', width: rect.width + 'px', height: rect.height + 'px' })
+  // the card's light copy is already loaded: it shows until the full picture arrives
+  d.style.background = `url("${small(im.src)}") ${im.pos || '50% 50%'} / cover`
   const img = document.createElement('img')
   img.src = asset(im.src)
   img.alt = ''

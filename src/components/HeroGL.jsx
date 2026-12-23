@@ -1,7 +1,7 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
 import { createPortal } from 'react-dom'
 import * as THREE from 'three'
-import { asset } from '../asset.js'
+import { small } from '../asset.js'
 import { gsap } from '../motion.js'
 import { scroll } from '../scroll.js'
 import { intro } from '../intro.js'
@@ -159,7 +159,7 @@ export default function HeroGL({ reduced }) {
       const t = { def, i, mesh, material, uniforms, slot: slots[i], rect: null, loaded: false, fadeAt: null }
       t.ready = new Promise((resolve) => {
         loader.load(
-          asset(def.src),
+          small(def.src),
           (tex) => {
             tex.colorSpace = THREE.SRGBColorSpace
             tex.anisotropy = 4

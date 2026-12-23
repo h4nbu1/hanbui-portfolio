@@ -1,4 +1,4 @@
-import { asset } from '../asset.js'
+import { small } from '../asset.js'
 import { profile } from '../data.js'
 import Reveal from './Reveal.jsx'
 
@@ -14,7 +14,7 @@ export default function AboutPage({ preview = false, instant = false, reduced })
           </Reveal>
         </p>
         <figure className="about-photo">
-          <img src={asset(profile.photo.src)} width={profile.photo.w} height={profile.photo.h} alt={profile.photo.alt} />
+          <img src={small(profile.photo.src)} width={profile.photo.w} height={profile.photo.h} alt={profile.photo.alt} />
         </figure>
         <dl className="facts">
           <div>

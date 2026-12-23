@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { asset } from '../asset.js'
+import { small } from '../asset.js'
 import { profile } from '../data.js'
 import { gsap } from '../motion.js'
 
@@ -46,7 +46,7 @@ export default function AboutScroll({ reduced }) {
           About
         </h2>
         <figure className="about-s-photo" ref={photo}>
-          <img src={asset(profile.photo.src)} width={profile.photo.w} height={profile.photo.h} alt={profile.photo.alt} />
+          <img src={small(profile.photo.src)} width={profile.photo.w} height={profile.photo.h} alt={profile.photo.alt} />
         </figure>
         <p className="about-s-text">
           {words.map((w, i) => (

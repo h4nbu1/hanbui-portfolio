@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { asset } from '../asset.js'
+import { asset, small } from '../asset.js'
 import { gsap } from '../motion.js'
 import { scroll } from '../scroll.js'
 import Roll from './Roll.jsx'
@@ -22,8 +22,8 @@ const warm = (slug) => {
   warmed.add(slug)
   const p = bySlug[slug]
   if (!p) return
-  const first = p.plates ? p.plates[0] : p.media[0]?.items
-  ;(first || []).slice(0, 2).forEach((it) => {
+  const first = p.opener ? [p.opener] : [p.hero || p.preview, ...(p.plates ? p.plates[0] : p.media[0]?.items || [])]
+  first.filter((it) => it?.src).slice(0, 3).forEach((it) => {
     const im = new Image()
     im.decoding = 'async'
     im.src = asset(it.src)
@@ -265,7 +265,7 @@ export default function Work({ withPicture, others, onOpen, reduced, virtual }) 
                 >
                   <span className="work-img">
                     {im ? (
-                      <img src={asset(im.src)} width={im.w} height={im.h} alt="" data-slug={p.slug} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: im.pos || '50% 50%' }} />
+                      <img src={small(im.src)} width={im.w} height={im.h} alt="" data-slug={p.slug} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: im.pos || '50% 50%' }} />
                     ) : (
                       <span className="work-text">{p.lede}</span>
                     )}

@@ -1,5 +1,5 @@
 import { useLayoutEffect, useRef } from 'react'
-import { asset } from '../asset.js'
+import { small } from '../asset.js'
 import { profile, bySlug } from '../data.js'
 import { gsap, T_PHASE } from '../motion.js'
 
@@ -55,8 +55,8 @@ export default function Menu({ base, items, api, onClose, onPick, reduced }) {
           <li key={v} ref={(e) => (tiles.current[n] = e)}>
             <a href={v === 'home' ? '/' : `/${v}`} onClick={(e) => pick(e, v)} aria-current={v === base ? 'page' : undefined}>
               <span className="menu-frame">
-                {v === 'home' && <img src={asset(pawfect.src)} alt="" draggable={false} style={{ objectPosition: pawfect.pos || '50% 50%' }} />}
-                {v === 'about' && <img src={asset(profile.photo.src)} alt="" draggable={false} />}
+                {v === 'home' && <img src={small(pawfect.src)} alt="" draggable={false} style={{ objectPosition: pawfect.pos || '50% 50%' }} />}
+                {v === 'about' && <img src={small(profile.photo.src)} alt="" draggable={false} />}
                 {v === 'index' && (
                   <span className="menu-list" aria-hidden="true">
                     {items.map((p) => (

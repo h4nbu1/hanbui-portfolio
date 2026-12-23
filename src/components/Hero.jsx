@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef } from 'react'
-import { asset } from '../asset.js'
+import { small } from '../asset.js'
 import { gsap } from '../motion.js'
 import { scroll } from '../scroll.js'
 import { intro } from '../intro.js'
@@ -129,7 +129,7 @@ export default function Hero({ preview = false, reduced, mobile, onDone }) {
         {TILES.map((t, i) => (
           <div key={i} className="hero-tile" style={{ '--x': t.x, '--y': t.y, '--w': t.w }}>
             <div className="hero-tile-in">
-              <img src={asset(t.src)} alt="" draggable={false} style={{ objectPosition: t.pos }} />
+              <img src={small(t.src)} alt="" draggable={false} style={{ objectPosition: t.pos }} />
             </div>
           </div>
         ))}
