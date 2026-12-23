@@ -17,7 +17,7 @@ const S_STEP = 0.08
 const READY = 0.12
 
 const TILES = [
-  { src: '/work/home/keychain.jpg', pos: '50% 50%', x: 5, y: 10, w: 15, d: 1.25 },
+  { src: '/work/home/vinamilk.jpg', pos: '50% 50%', x: 5, y: 10, w: 15, d: 1.25 },
   { src: '/work/home/opera.jpg', pos: '50% 50%', x: 60, y: 6, w: 20, d: 0.9 },
   { src: '/work/home/board.jpg', pos: '50% 50%', x: 33, y: 38, w: 12, d: 1.5 },
   { src: '/work/home/room.jpg', pos: '50% 50%', x: 79, y: 50, w: 14, d: 1.1 },

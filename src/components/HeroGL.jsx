@@ -87,7 +87,7 @@ void main() {
 // Eight pictures on an 8 column grid with 10vh rows. Rows 1 to 9 take part in the opening, the rest fade in after it.
 // col / span: grid cell, xp / yp: offset in percent of the cell, d: parallax depth, w: width scale.
 export const TILES = [
-  { src: '/work/home/keychain.jpg', pos: [0.5, 0.5], d: 1.25, w: 1 },
+  { src: '/work/home/vinamilk.jpg', pos: [0.5, 0.5], d: 1.25, w: 1 },
   { src: '/work/home/opera.jpg', pos: [0.5, 0.5], d: 0.9, w: 1.1 },
   { src: '/work/home/board.jpg', pos: [0.5, 0.5], d: 1.5, w: 0.95 },
   { src: '/work/home/room.jpg', pos: [0.5, 0.5], d: 1.1, w: 1 },
