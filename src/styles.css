@@ -436,30 +436,45 @@ strong, b, th { font-weight: 400; }
   .case-side p, .case-text { max-width: 34em; }
 }
 
-/* Board: text stays on the left, pictures sit on one 6-column grid on plain white. Same family = same row. No shadows. */
 .media-set { display: contents; }
-.case-grid[data-board] { grid-template-columns: 24fr 4fr 72fr; }
-.case-grid[data-board] .case-media { display: grid; gap: 72px; padding-bottom: 72px; }
-.case-grid[data-board] .case-media > .media-step { width: 100%; }
-.media-step { display: grid; gap: 14px; }
-.media-label { margin: 0; color: var(--muted); }
-.step-items { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 24px; align-items: start; }
-.media-step .frame { margin: 0; grid-column: span 2; min-width: 0; }
-.media-step .frame-clip { width: 100%; max-width: 100%; background: var(--tone); border-radius: 4px; }
-.media-step .frame img { display: block; width: 100%; max-width: 100%; max-height: none; height: auto; }
-.step-items.n1.wide .frame { grid-column: 1 / -1; }
-.step-items.n1.square .frame { grid-column: 2 / span 4; }
-.step-items.n1.tall .frame { grid-column: 3 / span 2; }
-.step-items.n2.tall .frame:first-child { grid-column: 1 / span 2; }
-.step-items.n2.tall .frame:last-child { grid-column: 5 / span 2; }
-.step-items.n2.square .frame, .step-items.n2.wide .frame { grid-column: span 3; }
-@media (max-width: 900px) { .case-grid[data-board] { grid-template-columns: 1fr; } .case-grid[data-board] .case-media { grid-column: 1; } }
+
+/* Board (campaign pages): one centred column. Its width follows the window height, so a wide picture or a row
+   always fits on one screen. Every row starts and ends on the same two edges; pictures in a row share one height. */
+.case-body[data-board] { --col: min(100%, max(720px, calc((100svh - 104px) * 1.7778))); }
+.bd, .case-body[data-board] .case-next { width: var(--col); margin-inline: auto; }
+.bd-head, .bd-text { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+.bd-head { padding-bottom: 14px; }
+.bd-head p { color: var(--muted); }
+.bd-head p:last-child { text-align: right; }
+.bd-row { display: flex; gap: var(--gap); }
+.bd .frame { flex-basis: 0; min-width: 0; margin: 0; }
+.bd .frame-clip { width: 100%; max-width: 100%; }
+.bd .frame img { display: block; width: 100%; max-height: none; height: auto; }
+.bd-text { padding: 40px 0 120px; row-gap: 24px; }
+.bd-text > p { grid-column: 1 / span 2; max-width: 30em; }
+.bd-text > section { grid-column: span 1; }
+.bd-text > section:only-of-type { grid-column: 3 / span 2; max-width: 30em; }
+.bd-text h2 { font-weight: 400; color: var(--muted); }
+.bd-text .case-cta { grid-column: 1 / span 2; justify-self: start; }
+.bd-set + .bd-set { margin-top: 96px; }
+/* a design point: the idea on the left, the reason on the right, the proof below */
+.bd-point { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); padding: 14px 0 24px; border-top: 1px solid var(--line); }
+.bd-point h2 { grid-column: 1 / span 2; font-weight: 400; }
+.bd-point p { grid-column: 3 / span 2; max-width: 30em; color: var(--muted); }
+.bd-label { padding-top: 10px; color: var(--muted); }
 @media (max-width: 700px) {
-  .case-grid[data-board] .case-media { gap: 48px; }
-  .step-items { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-  .step-items .frame, .step-items.n1 .frame, .step-items.n2 .frame { grid-column: span 1 !important; }
-  .step-items.wide .frame, .step-items.n1 .frame { grid-column: 1 / -1 !important; }
-  .step-items.n3 .frame:last-child { grid-column: 1 / -1 !important; }
+  .case-body[data-board] { --col: 100%; }
+  .bd-head { grid-template-columns: 1fr 1fr; row-gap: 4px; }
+  .bd-head h1, .bd-head p:nth-of-type(2) { grid-column: 1 / -1; }
+  .bd-head p:last-child { display: none; }
+  .bd-text { padding: 24px 0 64px; grid-template-columns: 1fr; }
+  .bd-text > *, .bd-text > section:only-of-type { grid-column: 1; }
+  .bd-set + .bd-set { margin-top: 56px; }
+  .bd-point { grid-template-columns: 1fr; row-gap: 4px; padding-bottom: 16px; }
+  .bd-point h2, .bd-point p { grid-column: 1; }
+  .bd-row[data-n="3"], .bd-row[data-n="4"] { display: grid; grid-template-columns: 1fr 1fr; }
+  .bd-row[data-n="3"] .frame:first-child { grid-column: 1 / -1; }
+  .bd-row[data-wide] { display: grid; grid-template-columns: 1fr; row-gap: 24px; }
 }
 
 /* skip the opening: plain text, bottom centre, gone once Selected work is near */

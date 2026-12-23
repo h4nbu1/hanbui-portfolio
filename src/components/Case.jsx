@@ -203,8 +203,49 @@ function CaseInner({ p, next, onNext, morph, chain, api, reduced }) {
       <div className="case-bg" ref={bg} />
       <div className="case-scroll" ref={scroller}>
         <div ref={content}>
-          <article className="case-body" ref={body} tabIndex={-1} data-text-only={textOnly || undefined}>
-            <div className="case-grid" data-layout={p.layout || undefined} data-seam={p.seam || undefined} data-board={p.board ? '' : undefined} >
+          <article className="case-body" ref={body} tabIndex={-1} data-text-only={textOnly || undefined} data-board={p.board || undefined}>
+            {p.board ? (
+              <div className="bd">
+                <header className="bd-head">
+                  <h1><Reveal delay={0}>{p.name}</Reveal></h1>
+                  <p><Reveal className="block" delay={0.08}>{p.kind}</Reveal></p>
+                  <p>{p.role !== p.kind && <Reveal className="block" delay={0.14}>{p.role}</Reveal>}</p>
+                  <p><Reveal className="block" delay={0.2}>{p.year}</Reveal></p>
+                </header>
+                <div className="bd-row"><Frame item={p.opener} root={scroller} reduced={reduced} /></div>
+                <div className="bd-text">
+                  <p>{p.lede}</p>
+                  {p.sections.map((s) => (
+                    <section key={s.h}>
+                      <h2>{s.h}</h2>
+                      {s.p.map((t, i) => <p key={i}>{t}</p>)}
+                    </section>
+                  ))}
+                  {p.link && (
+                    <a className="case-cta" href={p.link.href} target="_blank" rel="noreferrer noopener">
+                      {p.link.label} <span aria-hidden="true">↗</span>
+                    </a>
+                  )}
+                </div>
+                {media.map((b, i) => (
+                  <section key={i} className="bd-set">
+                    {b.title && (
+                      <div className="bd-point">
+                        <h2>{b.title}</h2>
+                        <p>{b.text}</p>
+                      </div>
+                    )}
+                    <div className={b.layout === 'page' ? 'bd-page' : 'bd-row'} data-n={b.items.length} data-wide={(b.items.length === 2 && b.items.every((it) => it.w / it.h > 1.2)) || undefined}>
+                      {b.items.map((it, j) => (
+                        <Frame key={j} item={it} root={scroller} reduced={reduced} />
+                      ))}
+                    </div>
+                    {b.label && <p className="bd-label">{b.label}</p>}
+                  </section>
+                ))}
+              </div>
+            ) : (
+            <div className="case-grid" data-layout={p.layout || undefined} data-seam={p.seam || undefined}>
               <aside className="case-side">
                 <h1 className="case-title">
                   <Reveal delay={0}>{p.name}</Reveal>
@@ -259,24 +300,14 @@ function CaseInner({ p, next, onNext, morph, chain, api, reduced }) {
                     ))}
                   </div>
                 ))}
-                {hero && !p.noHero && !p.plates && !bleed && (
+                {hero && !p.plates && !bleed && (
                   <div className="case-hero" ref={heroEl} data-wide={p.slug === 'localizedirect' || undefined} data-fit={p.fit || undefined} style={p.slug === 'localizedirect' ? undefined : p.fit ? { '--ratio': ratio, aspectRatio: ratio, width: `min(100%, ${(82 * ratio).toFixed(1)}svh)`, margin: '0 auto' } : { '--ratio': ratio, aspectRatio: ratio }}>
                     {p.slug === 'localizedirect' ? <LdCompare reduced={reduced} /> : <img src={asset(hero.src)} width={hero.w} height={hero.h} alt={p.name} />}
                   </div>
                 )}
                 {p.slug === 'localizedirect' && <LdPortfolio reduced={reduced} />}
                 {p.slug === 'localizedirect' && <LdForm reduced={reduced} />}
-                {media.map((b, i) =>
-                  b.layout === 'step' ? (
-                    <div key={i} className="media-step">
-                      {b.label && <p className="media-label">{b.label}</p>}
-                      <div className={`step-items n${b.items.length} ${b.items[0].w / b.items[0].h > 1.2 ? 'wide' : b.items[0].w / b.items[0].h < 0.8 ? 'tall' : 'square'}`}>
-                        {b.items.map((it, j) => (
-                          <Frame key={j} item={it} root={scroller} reduced={reduced} />
-                        ))}
-                      </div>
-                    </div>
-                  ) : (
+                {media.map((b, i) => (
                     <div key={i} className="media-set">
                       <div className={`media media-${b.layout}${b.pad ? ' media-pad' : ''}`}>
                         {b.items.map((it, j) => (
@@ -284,10 +315,10 @@ function CaseInner({ p, next, onNext, morph, chain, api, reduced }) {
                         ))}
                       </div>
                     </div>
-                  ),
-                )}
+                ))}
               </div>
             </div>
+            )}
 
             <a
               className="case-next"

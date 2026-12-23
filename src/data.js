@@ -494,27 +494,24 @@ export const projects = [
     lede: 'Social posts for Nutifood GrowPLUS+ Digestion (Tieu Hoa): a key visual, a UGC challenge, a winner announcement, a Christmas post and product posts.',
     role: 'Freelance designer at ZEE',
     board: true,
-    noHero: true,
     sections: [
       { h: 'Brief', p: ['The brand look is light blue and white, with yellow only for highlights. Backgrounds stay clean under the headline, and every picture needs depth: near things large and sharp, far things small and soft.'] },
       { h: 'Layout', p: ['Multi-photo posts are split into panels, so each step, prize or message has its own space. Single posts keep one hero and a short headline.'] },
     ],
+    opener: { src: '/work/nutifood/kv.jpg', w: 1920, h: 1080, alt: 'Key visual for Nutifood GrowPLUS+ Digestion' },
     media: [
-      { layout: 'step', label: 'Key visual', items: [
-        { src: '/work/nutifood/kv.jpg', w: 1920, h: 1080, alt: 'Key visual for Nutifood GrowPLUS+ Digestion' },
+      { layout: 'step', label: 'Product posts', items: [
+        { src: '/work/nutifood/weight.jpg', w: 2000, h: 2000, alt: 'Product post with a growth gauge' },
+        { src: '/work/nutifood/rock.jpg', w: 2000, h: 2000, alt: 'Product post with a rocking horse' },
+        { src: '/work/nutifood/gut.jpg', w: 2000, h: 2000, alt: 'Product post with three panels' },
       ] },
       { layout: 'step', label: 'UGC challenge', items: [
         { src: '/work/nutifood/launch.jpg', w: 2000, h: 2000, alt: 'UGC challenge launch post with three steps and two prizes' },
         { src: '/work/nutifood/sport.jpg', w: 2000, h: 2000, alt: 'Minigame post with three steps to join and two prizes' },
       ] },
-      { layout: 'step', label: 'Announcement and seasonal', items: [
+      { layout: 'step', label: 'Winner announcement and Christmas', items: [
         { src: '/work/nutifood/winner.jpg', w: 2000, h: 2000, alt: 'Winner announcement post' },
         { src: '/work/nutifood/xmas.jpg', w: 2000, h: 2000, alt: 'Christmas post in four stamp panels' },
-      ] },
-      { layout: 'step', label: 'Product posts', items: [
-        { src: '/work/nutifood/gut.jpg', w: 2000, h: 2000, alt: 'Product post with three panels' },
-        { src: '/work/nutifood/weight.jpg', w: 2000, h: 2000, alt: 'Product post with a growth gauge' },
-        { src: '/work/nutifood/rock.jpg', w: 2000, h: 2000, alt: 'Product post with a rocking horse' },
       ] },
     ],
   },
@@ -529,23 +526,23 @@ export const projects = [
     lede: 'Social posts for Vinamilk Green Farm: vote and deal posts, and product posts for the Green Farm Mix yoghurt cups and the high-protein milk.',
     role: 'Freelance designer at ZEE',
     board: true,
-    noHero: true,
     sections: [
       { h: 'Range', p: ['Two sets. The vote and deal posts share one frame in two colourways. The product posts each carry one idea and one headline on a calm colour field, so the pack stays the hero.'] },
     ],
+    opener: { src: '/work/vinamilk/open.jpg', w: 2000, h: 1125, alt: 'Green Farm milk and yoghurt in a green gym locker, detail' },
     media: [
+      { layout: 'step', label: 'Coffee yoghurt cup', items: [
+        { src: '/work/vinamilk/cloche.jpg', w: 2000, h: 2000, alt: 'Product post with a gold serving dome' },
+        { src: '/work/vinamilk/granola.jpg', w: 2000, h: 2000, alt: 'Product post about the granola' },
+        { src: '/work/vinamilk/coldbrew.jpg', w: 2000, h: 2000, alt: 'Product post with the cup above coffee and chocolate' },
+      ] },
+      { layout: 'step', label: 'High-protein pair and honey yoghurt cup', items: [
+        { src: '/work/vinamilk/locker.jpg', w: 2000, h: 2000, alt: 'Product post with milk and yoghurt in a gym locker' },
+        { src: '/work/vinamilk/honey.jpg', w: 2000, h: 1999, alt: 'Product post with three steps to open and eat' },
+      ] },
       { layout: 'step', label: 'Vote and deal posts', items: [
         { src: '/work/vinamilk/vote-a.jpg', w: 2000, h: 2000, alt: 'Vote and deal post in cream and brown' },
         { src: '/work/vinamilk/vote-b.jpg', w: 2000, h: 2000, alt: 'Vote and deal post in green' },
-      ] },
-      { layout: 'step', label: 'Product posts', items: [
-        { src: '/work/vinamilk/locker.jpg', w: 2000, h: 2000, alt: 'Product post with milk and yoghurt in a gym locker' },
-        { src: '/work/vinamilk/cloche.jpg', w: 2000, h: 2000, alt: 'Product post with a gold serving dome' },
-        { src: '/work/vinamilk/granola.jpg', w: 2000, h: 2000, alt: 'Product post about the granola' },
-      ] },
-      { layout: 'step', label: '', items: [
-        { src: '/work/vinamilk/coldbrew.jpg', w: 2000, h: 2000, alt: 'Product post with the cup above coffee and chocolate' },
-        { src: '/work/vinamilk/honey.jpg', w: 2000, h: 1999, alt: 'Product post with three steps to open and eat' },
       ] },
     ],
   },
@@ -560,22 +557,17 @@ export const projects = [
     lede: 'Social posts for Closeup White Now: a Pro key visual, product posts, TikTok Shop Brand Fan Day deals and Black Friday combos.',
     role: 'Freelance designer at ZEE',
     board: true,
-    noHero: true,
     sections: [
       { h: 'Range', p: ['Two colour worlds. Brand Fan Day runs on blue night with pearls and ice, and the Pro tube brings a pink and holographic note. Black Friday keeps one deep blue stage with mirror balls and ribbon, so every combo reads as the same sale.'] },
     ],
+    opener: { src: '/work/closeup/kv-pro.jpg', w: 1920, h: 1080, alt: 'Key visual for Closeup White Now Pro with three presenters holding the tube' },
     media: [
-      { layout: 'step', label: 'Key visual', items: [
-        { src: '/work/closeup/kv-pro.jpg', w: 1920, h: 1080, alt: 'Key visual for Closeup White Now Pro with three presenters holding the tube' },
-      ] },
-      { layout: 'step', label: 'Product post', items: [
+      { layout: 'step', label: 'One product post, wide and vertical', items: [
         { src: '/work/closeup/tone-h.jpg', w: 3840, h: 2160, alt: 'Wide product post: three times brighter tone after one brush' },
-      ] },
-      { layout: 'step', label: 'Product posts', items: [
         { src: '/work/closeup/tone-v.jpg', w: 2160, h: 3840, alt: 'Vertical product post: three times brighter tone after one brush' },
-        { src: '/work/closeup/fanday-pink.jpg', w: 1080, h: 1920, alt: 'TikTok Shop Brand Fan Day post for the pink Pro Whitening tube' },
       ] },
-      { layout: 'step', label: 'Brand Fan Day deals', items: [
+      { layout: 'step', label: 'Brand Fan Day', items: [
+        { src: '/work/closeup/fanday-pink.jpg', w: 1080, h: 1920, alt: 'TikTok Shop Brand Fan Day post for the pink Pro Whitening tube' },
         { src: '/work/closeup/deal-products.jpg', w: 2160, h: 3840, alt: 'Deal post with two tubes, a toothbrush and festive props' },
         { src: '/work/closeup/deal-combo5.jpg', w: 2160, h: 3840, alt: 'Combo post with five Pro Whitening tubes and a free electric toothbrush' },
         { src: '/work/closeup/deal-kol.jpg', w: 2160, h: 3840, alt: 'Deal post with a creator line-up and their live dates' },
@@ -595,32 +587,47 @@ export const projects = [
     year: '2026',
     status: 'live',
     preview: { src: '/work/halopet/thumb.jpg', w: 1310, h: 1638, pos: '50% 50%' },
-    lede: 'Home page design for HaloPet, an Australian online shop for everyday pet grooming, rest and play essentials.',
-    role: 'Ecommerce web design',
+    lede: 'Shopify store design for HaloPet, an Australian online shop for everyday pet grooming, rest and play: home, shop, product, bag, about and guides, on desktop and phone.',
+    role: 'UX/UI and web designer',
     board: true,
-    noHero: true,
     link: { href: 'https://halopetshop.com', label: 'Visit site' },
     sections: [
-      { h: 'Page', p: ['One calm page in six sections: hero, everyday essentials, a lifestyle banner, the story of Pip, tips and guides, and the footer. Deep teal on white, a serif headline and one mascot that returns through the page.'] },
+      { h: 'UX focus', p: ['Nobody knows a new shop yet, so every page has to earn trust before it asks for money. The design follows one path, from the first look to the checkout button, and answers each doubt at the point where it comes up.'] },
     ],
+    opener: { src: '/work/halopet/hero.jpg', w: 2880, h: 1740, alt: 'HaloPet home page, hero section' },
     media: [
-      { layout: 'step', label: 'Hero', items: [
-        { src: '/work/halopet/hero.jpg', w: 2880, h: 1740, alt: 'HaloPet home page, hero section' },
+      { layout: 'step', label: '', title: 'The button says what happens next', text: 'A product with one version goes straight to the bag. A product with sizes or styles says Choose options, so the click never surprises anyone. Name, price and button sit in the same place on every card.', items: [
+        { src: '/work/halopet/shop.jpg', w: 2880, h: 1830, alt: 'HaloPet shop page with four product cards' },
       ] },
-      { layout: 'step', label: 'Everyday essentials', items: [
+      { layout: 'step', label: '', title: 'Photo on the left, decision on the right', text: 'Price, style, quantity and both buttons are one short column. Add to bag is dark and Buy it now is light, so the main action is clear at a glance.', items: [
+        { src: '/work/halopet/product.jpg', w: 2880, h: 1664, alt: 'HaloPet product page' },
+      ] },
+      { layout: 'step', label: '', title: 'Doubts answered next to the button', text: 'Will I pay for shipping? When will it come? Can I send it back? Can I use my card? The answers sit right under the buttons. Picking a state turns a policy into real dates.', items: [
+        { src: '/work/halopet/buy.jpg', w: 1310, h: 1010, alt: 'Product options, buttons, delivery facts and accepted cards', caption: 'Buttons, delivery facts and cards' },
+        { src: '/work/halopet/delivery.jpg', w: 1310, h: 1010, alt: 'Delivery estimate for New South Wales with three steps', caption: 'Delivery estimate by state' },
+      ] },
+      { layout: 'step', label: '', title: 'The buy button never scrolls away', text: 'Product details are long. Once the main buttons leave the screen, a slim bar keeps the name, the price and both buttons within reach.', items: [
+        { src: '/work/halopet/sticky.jpg', w: 2880, h: 1436, alt: 'Product details with the buy bar fixed at the bottom' },
+      ] },
+      { layout: 'step', label: '', title: 'No surprise before checkout', text: 'Quantity and Remove sit on each line, next to the item they change. The summary repeats free shipping, delivery time and returns, and names every way to pay before the shopper commits.', items: [
+        { src: '/work/halopet/bag.jpg', w: 2880, h: 1340, alt: 'HaloPet bag page with order summary' },
+      ] },
+      { layout: 'step', label: '', title: 'The same path on a phone', text: 'Start, look, choose, pay: the order does not change on a small screen. Buttons grow to thumb size and the delivery facts stay beside them.', items: [
+        { src: '/work/halopet/m-home.jpg', w: 720, h: 1436, alt: 'HaloPet home page on a phone' },
+        { src: '/work/halopet/m-product.jpg', w: 720, h: 1436, alt: 'HaloPet product page on a phone' },
+        { src: '/work/halopet/m-buy.jpg', w: 720, h: 1436, alt: 'Buy buttons and delivery facts on a phone' },
+        { src: '/work/halopet/m-bag.jpg', w: 720, h: 1436, alt: 'Order summary and checkout button on a phone' },
+      ] },
+      { layout: 'step', label: '', title: 'Reasons to trust, reasons to return', text: 'About us gives a small shop a face. Tips and guides answer everyday care questions, so a visit is useful even without an order.', items: [
+        { src: '/work/halopet/about.jpg', w: 2016, h: 1442, alt: 'HaloPet about page' },
+        { src: '/work/halopet/tips.jpg', w: 2016, h: 1442, alt: 'HaloPet tips and guides page' },
+      ] },
+      { layout: 'page', label: '', title: 'The rest of the home page', text: 'Four products first, then care by need, the story of Pip, the guides and the footer.', items: [
         { src: '/work/halopet/essentials.jpg', w: 2880, h: 1620, alt: 'HaloPet home page, everyday essentials section' },
-      ] },
-      { layout: 'step', label: 'Lifestyle banner', items: [
         { src: '/work/halopet/banner.jpg', w: 2880, h: 1240, alt: 'HaloPet home page, lifestyle banner section' },
-      ] },
-      { layout: 'step', label: 'Story', items: [
         { src: '/work/halopet/story.jpg', w: 2880, h: 660, alt: 'HaloPet home page, story section' },
-      ] },
-      { layout: 'step', label: 'Tips and guides', items: [
         { src: '/work/halopet/guides.jpg', w: 2880, h: 1360, alt: 'HaloPet home page, tips and guides section' },
-      ] },
-      { layout: 'step', label: 'Footer', items: [
-        { src: '/work/halopet/footer.jpg', w: 2880, h: 1230, alt: 'HaloPet home page, footer section' },
+        { src: '/work/halopet/footer.jpg', w: 2880, h: 1179, alt: 'HaloPet home page, footer section' },
       ] },
     ],
   },
