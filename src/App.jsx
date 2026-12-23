@@ -11,7 +11,7 @@ import Case from './components/Case.jsx'
 import Menu from './components/Menu.jsx'
 import Contact from './components/Contact.jsx'
 
-const WITH_PICTURE = ['localizedirect', 'controla', 'pawfect', 'the-con-dao', 'rota', 'laman', 'meo-moc', 'hoi', 'dermarium', 'fnb-archive', 'boi', 'yi-fat-tea', 'illustration', 'imapp-cho'].map((s) => bySlug[s])
+const WITH_PICTURE = ['localizedirect', 'controla', 'pawfect', 'the-con-dao', 'rota', 'laman', 'meo-moc', 'hoi', 'dermarium', 'nutifood-growplus', 'vinamilk-green-farm', 'closeup-white-now', 'fnb-archive', 'boi', 'yi-fat-tea', 'illustration', 'imapp-cho'].map((s) => bySlug[s])
 const OTHERS = [].map((s) => bySlug[s])
 const ALL = [...WITH_PICTURE, ...OTHERS]
 const URL_OF = { home: '/', index: '/index', about: '/about' }

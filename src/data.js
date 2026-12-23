@@ -484,6 +484,110 @@ export const projects = [
     ],
   },
   {
+    slug: 'nutifood-growplus',
+    group: 'identity',
+    name: 'Nutifood GrowPLUS+',
+    kind: 'Social post design',
+    year: '2026',
+    status: 'live',
+    preview: { src: '/work/nutifood/weight.jpg', w: 2000, h: 2000, pos: '50% 50%' },
+    lede: 'Social posts for Nutifood GrowPLUS+ Digestion (Tieu Hoa): a key visual, a UGC challenge, a winner announcement, a Christmas post and product posts.',
+    role: 'Freelance designer at ZEE',
+    board: true,
+    noHero: true,
+    sections: [
+      { h: 'Brief', p: ['The brand look is light blue and white, with yellow only for highlights. Backgrounds stay clean under the headline, and every picture needs depth: near things large and sharp, far things small and soft.'] },
+      { h: 'Layout', p: ['Multi-photo posts are split into panels, so each step, prize or message has its own space. Single posts keep one hero and a short headline.'] },
+    ],
+    media: [
+      { layout: 'step', label: 'Key visual', items: [
+        { src: '/work/nutifood/kv.jpg', w: 1920, h: 1080, alt: 'Key visual for Nutifood GrowPLUS+ Digestion' },
+      ] },
+      { layout: 'step', label: 'UGC challenge', items: [
+        { src: '/work/nutifood/launch.jpg', w: 2000, h: 2000, alt: 'UGC challenge launch post with three steps and two prizes' },
+        { src: '/work/nutifood/sport.jpg', w: 2000, h: 2000, alt: 'Minigame post with three steps to join and two prizes' },
+      ] },
+      { layout: 'step', label: 'Announcement and seasonal', items: [
+        { src: '/work/nutifood/winner.jpg', w: 2000, h: 2000, alt: 'Winner announcement post' },
+        { src: '/work/nutifood/xmas.jpg', w: 2000, h: 2000, alt: 'Christmas post in four stamp panels' },
+      ] },
+      { layout: 'step', label: 'Product posts', items: [
+        { src: '/work/nutifood/gut.jpg', w: 2000, h: 2000, alt: 'Product post with three panels' },
+        { src: '/work/nutifood/weight.jpg', w: 2000, h: 2000, alt: 'Product post with a growth gauge' },
+        { src: '/work/nutifood/rock.jpg', w: 2000, h: 2000, alt: 'Product post with a rocking horse' },
+      ] },
+    ],
+  },
+  {
+    slug: 'vinamilk-green-farm',
+    group: 'identity',
+    name: 'Vinamilk Green Farm',
+    kind: 'Social post design',
+    year: '2026',
+    status: 'live',
+    preview: { src: '/work/vinamilk/locker.jpg', w: 2000, h: 2000, pos: '50% 50%' },
+    lede: 'Social posts for Vinamilk Green Farm: vote and deal posts, and product posts for the Green Farm Mix yoghurt cups and the high-protein milk.',
+    role: 'Freelance designer at ZEE',
+    board: true,
+    noHero: true,
+    sections: [
+      { h: 'Range', p: ['Two sets. The vote and deal posts share one frame in two colourways. The product posts each carry one idea and one headline on a calm colour field, so the pack stays the hero.'] },
+    ],
+    media: [
+      { layout: 'step', label: 'Vote and deal posts', items: [
+        { src: '/work/vinamilk/vote-a.jpg', w: 2000, h: 2000, alt: 'Vote and deal post in cream and brown' },
+        { src: '/work/vinamilk/vote-b.jpg', w: 2000, h: 2000, alt: 'Vote and deal post in green' },
+      ] },
+      { layout: 'step', label: 'Product posts', items: [
+        { src: '/work/vinamilk/locker.jpg', w: 2000, h: 2000, alt: 'Product post with milk and yoghurt in a gym locker' },
+        { src: '/work/vinamilk/cloche.jpg', w: 2000, h: 2000, alt: 'Product post with a gold serving dome' },
+        { src: '/work/vinamilk/granola.jpg', w: 2000, h: 2000, alt: 'Product post about the granola' },
+      ] },
+      { layout: 'step', label: '', items: [
+        { src: '/work/vinamilk/coldbrew.jpg', w: 2000, h: 2000, alt: 'Product post with the cup above coffee and chocolate' },
+        { src: '/work/vinamilk/honey.jpg', w: 2000, h: 1999, alt: 'Product post with three steps to open and eat' },
+      ] },
+    ],
+  },
+  {
+    slug: 'closeup-white-now',
+    group: 'identity',
+    name: 'Closeup White Now',
+    kind: 'Social post design',
+    year: '2026',
+    status: 'live',
+    preview: { src: '/work/closeup/tone-v.jpg', w: 2160, h: 3840, pos: '50% 50%' },
+    lede: 'Social posts for Closeup White Now: a Pro key visual, product posts, TikTok Shop Brand Fan Day deals and Black Friday combos.',
+    role: 'Freelance designer at ZEE',
+    board: true,
+    noHero: true,
+    sections: [
+      { h: 'Range', p: ['Two colour worlds. Brand Fan Day runs on blue night with pearls and ice, and the Pro tube brings a pink and holographic note. Black Friday keeps one deep blue stage with mirror balls and ribbon, so every combo reads as the same sale.'] },
+    ],
+    media: [
+      { layout: 'step', label: 'Key visual', items: [
+        { src: '/work/closeup/kv-pro.jpg', w: 1920, h: 1080, alt: 'Key visual for Closeup White Now Pro with three presenters holding the tube' },
+      ] },
+      { layout: 'step', label: 'Product post', items: [
+        { src: '/work/closeup/tone-h.jpg', w: 3840, h: 2160, alt: 'Wide product post: three times brighter tone after one brush' },
+      ] },
+      { layout: 'step', label: 'Product posts', items: [
+        { src: '/work/closeup/tone-v.jpg', w: 2160, h: 3840, alt: 'Vertical product post: three times brighter tone after one brush' },
+        { src: '/work/closeup/fanday-pink.jpg', w: 1080, h: 1920, alt: 'TikTok Shop Brand Fan Day post for the pink Pro Whitening tube' },
+      ] },
+      { layout: 'step', label: 'Brand Fan Day deals', items: [
+        { src: '/work/closeup/deal-products.jpg', w: 2160, h: 3840, alt: 'Deal post with two tubes, a toothbrush and festive props' },
+        { src: '/work/closeup/deal-combo5.jpg', w: 2160, h: 3840, alt: 'Combo post with five Pro Whitening tubes and a free electric toothbrush' },
+        { src: '/work/closeup/deal-kol.jpg', w: 2160, h: 3840, alt: 'Deal post with a creator line-up and their live dates' },
+      ] },
+      { layout: 'step', label: 'Black Friday', items: [
+        { src: '/work/closeup/bf-combo4.jpg', w: 2160, h: 3840, alt: 'Black Friday combo of four tubes with a free tote bag' },
+        { src: '/work/closeup/bf-combo2.jpg', w: 2160, h: 3840, alt: 'Black Friday combo of two tubes with a free toothbrush and sample' },
+        { src: '/work/closeup/bf-live.jpg', w: 2160, h: 3840, alt: 'Black Friday livestream post with a host and two tubes' },
+      ] },
+    ],
+  },
+  {
     slug: 'fnb-archive',
     group: 'identity',
     name: 'F&B Archive',
