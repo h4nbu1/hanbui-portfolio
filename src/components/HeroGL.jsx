@@ -241,7 +241,7 @@ export default function HeroGL({ reduced }) {
       scroll.lock()
       const wait = Promise.race([Promise.all(introTiles.map((t) => t.ready)), new Promise((r) => setTimeout(r, 4000))])
       wait.then(() => {
-        if (dead) return
+        if (dead || phase === 'done') return
         timers.push(
           setTimeout(() => {
             setPhase('gather')
@@ -266,6 +266,18 @@ export default function HeroGL({ reduced }) {
           }, T.ready * 1000),
         )
       })
+    }
+
+    // the visitor can skip the opening (the "Selected work" button)
+    intro.skip = () => {
+      if (phase === 'done') return
+      timers.forEach(clearTimeout)
+      timers.length = 0
+      gsap.killTweensOf(title.current)
+      gsap.set(title.current, { yPercent: 0 })
+      setPhase('done')
+      intro.done = true
+      scroll.unlock()
     }
 
     // pointer
@@ -426,6 +438,7 @@ export default function HeroGL({ reduced }) {
 
     return () => {
       dead = true
+      intro.skip = null
       timers.forEach(clearTimeout)
       gsap.ticker.remove(tick)
       ro.disconnect()

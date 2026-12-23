@@ -6,6 +6,7 @@ import Hero from './Hero.jsx'
 import HeroGL from './HeroGL.jsx'
 import AboutScroll from './AboutScroll.jsx'
 import Work from './Work.jsx'
+import SkipToWork from './SkipToWork.jsx'
 
 const canWebGL = () => {
   try {
@@ -59,6 +60,7 @@ export default function HomePage({ withPicture, others, onOpen, reduced, mobile,
   )
   return (
     <main className="page page-home" data-page="home" data-virtual={virtual || undefined}>
+      <SkipToWork />
       {virtual ? (
         <div className="vs-viewport" ref={viewport}>
           <div className="vs-content" ref={content}>

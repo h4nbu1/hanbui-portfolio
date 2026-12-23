@@ -588,6 +588,43 @@ export const projects = [
     ],
   },
   {
+    slug: 'halopet',
+    group: 'identity',
+    name: 'HaloPet',
+    kind: 'Ecommerce web design',
+    year: '2026',
+    status: 'live',
+    preview: { src: '/work/halopet/thumb.jpg', w: 1310, h: 1638, pos: '50% 50%' },
+    lede: 'Home page design for HaloPet, an Australian online shop for everyday pet grooming, rest and play essentials.',
+    role: 'Web design',
+    board: true,
+    noHero: true,
+    link: { href: 'https://halopetshop.com', label: 'Visit site' },
+    sections: [
+      { h: 'Page', p: ['One calm page in six sections: hero, everyday essentials, a lifestyle banner, the story of Pip, tips and guides, and the footer. Deep teal on white, a serif headline and one mascot that returns through the page.'] },
+    ],
+    media: [
+      { layout: 'step', label: 'Hero', items: [
+        { src: '/work/halopet/hero.jpg', w: 2880, h: 1740, alt: 'HaloPet home page, hero section' },
+      ] },
+      { layout: 'step', label: 'Everyday essentials', items: [
+        { src: '/work/halopet/essentials.jpg', w: 2880, h: 1620, alt: 'HaloPet home page, everyday essentials section' },
+      ] },
+      { layout: 'step', label: 'Lifestyle banner', items: [
+        { src: '/work/halopet/banner.jpg', w: 2880, h: 1240, alt: 'HaloPet home page, lifestyle banner section' },
+      ] },
+      { layout: 'step', label: 'Story', items: [
+        { src: '/work/halopet/story.jpg', w: 2880, h: 660, alt: 'HaloPet home page, story section' },
+      ] },
+      { layout: 'step', label: 'Tips and guides', items: [
+        { src: '/work/halopet/guides.jpg', w: 2880, h: 1360, alt: 'HaloPet home page, tips and guides section' },
+      ] },
+      { layout: 'step', label: 'Footer', items: [
+        { src: '/work/halopet/footer.jpg', w: 2880, h: 1230, alt: 'HaloPet home page, footer section' },
+      ] },
+    ],
+  },
+  {
     slug: 'fnb-archive',
     group: 'identity',
     name: 'F&B Archive',

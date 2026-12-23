@@ -461,3 +461,8 @@ strong, b, th { font-weight: 400; }
   .step-items.wide .frame, .step-items.n1 .frame { grid-column: 1 / -1 !important; }
   .step-items.n3 .frame:last-child { grid-column: 1 / -1 !important; }
 }
+
+/* skip the opening: plain text, bottom centre, gone once Selected work is near */
+.skip-work { position: fixed; left: 50%; bottom: var(--pad); transform: translateX(-50%); z-index: 30; min-height: 44px; padding: 0 8px; display: inline-flex; gap: 8px; align-items: center; color: var(--muted); transition: opacity .3s, color .2s; }
+.skip-work:hover { color: var(--ink); }
+.skip-work.is-hidden { opacity: 0; pointer-events: none; }
