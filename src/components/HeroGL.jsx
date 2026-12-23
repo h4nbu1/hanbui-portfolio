@@ -133,7 +133,7 @@ export default function HeroGL({ reduced }) {
     const canvas = canvasRef.current
     const slots = [...sec.current.querySelectorAll('[data-hero-tile]')]
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' })
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5))
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     renderer.setClearColor(0x000000, 0)
     const scene = new THREE.Scene()
     const camera = new THREE.PerspectiveCamera(45, 1, 0.1, 100)
@@ -162,7 +162,7 @@ export default function HeroGL({ reduced }) {
           small(def.src),
           (tex) => {
             tex.colorSpace = THREE.SRGBColorSpace
-            tex.anisotropy = 4
+            tex.anisotropy = 8
             uniforms.uTexture.value = tex
             if (tex.image?.width) uniforms.uImageAspect.value = tex.image.width / tex.image.height
             t.loaded = true
@@ -239,7 +239,18 @@ export default function HeroGL({ reduced }) {
 
     if (phase === 'loading') {
       scroll.lock()
-      const wait = Promise.race([Promise.all(introTiles.map((t) => t.ready)), new Promise((r) => setTimeout(r, 4000))])
+      // start once half of the pictures are in, or after 1.5s with at least three, or after 4s whatever happens;
+      // the rest fade in as they arrive
+      const wait = new Promise((go) => {
+        let k = 0
+        const t0 = performance.now()
+        const check = () => {
+          const ms = performance.now() - t0
+          if (k >= nIntro / 2 || (ms >= 1500 && k >= 3) || ms >= 4000) go()
+        }
+        introTiles.forEach((t) => t.ready.then(() => (k++, check())))
+        timers.push(setTimeout(check, 1500), setTimeout(check, 4000))
+      })
       wait.then(() => {
         if (dead || phase === 'done') return
         timers.push(

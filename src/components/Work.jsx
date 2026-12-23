@@ -30,6 +30,13 @@ const warm = (slug) => {
     im.decode?.().catch(() => {})
   })
 }
+// a card is min(28vw, 72vw on phones) wide and cuts the picture to 4:5, so the picture itself is wider than the card.
+// Large sharp screens get the full file, others the light copy (at least 1000 x 1250).
+const smallWidth = (im) => Math.round(im.w * Math.min(1, Math.max(1000 / im.w, 1250 / im.h)))
+const cardSizes = (im) => {
+  const k = Math.max(1, im.w / im.h / 0.8).toFixed(2)
+  return `(max-width: 700px) calc(72vw * ${k}), (max-width: 1100px) calc(46vw * ${k}), calc(min(28vw, 80svh - 187px) * ${k})`
+}
 const wrap = (v, t) => ((v % t) + t) % t
 
 export default function Work({ withPicture, others, onOpen, reduced, virtual }) {
@@ -265,7 +272,7 @@ export default function Work({ withPicture, others, onOpen, reduced, virtual }) 
                 >
                   <span className="work-img">
                     {im ? (
-                      <img src={small(im.src)} width={im.w} height={im.h} alt="" data-slug={p.slug} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: im.pos || '50% 50%' }} />
+                      <img src={small(im.src)} srcSet={im.w > 1300 ? `${small(im.src)} ${smallWidth(im)}w, ${asset(im.src)} ${im.w}w` : undefined} sizes={cardSizes(im)} width={im.w} height={im.h} alt="" data-slug={p.slug} loading="lazy" decoding="async" draggable={false} style={{ objectPosition: im.pos || '50% 50%' }} />
                     ) : (
                       <span className="work-text">{p.lede}</span>
                     )}
