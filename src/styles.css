@@ -450,8 +450,8 @@ strong, b, th { font-weight: 400; }
 .step-items.n1.wide .frame { grid-column: 1 / -1; }
 .step-items.n1.square .frame { grid-column: 2 / span 4; }
 .step-items.n1.tall .frame { grid-column: 3 / span 2; }
-.step-items.n2.tall .frame:first-child { grid-column: 2 / span 2; }
-.step-items.n2.tall .frame:last-child { grid-column: 4 / span 2; }
+.step-items.n2.tall .frame:first-child { grid-column: 1 / span 2; }
+.step-items.n2.tall .frame:last-child { grid-column: 5 / span 2; }
 .step-items.n2.square .frame, .step-items.n2.wide .frame { grid-column: span 3; }
 @media (max-width: 900px) { .case-grid[data-board] { grid-template-columns: 1fr; } .case-grid[data-board] .case-media { grid-column: 1; } }
 @media (max-width: 700px) {

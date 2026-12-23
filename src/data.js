@@ -596,7 +596,7 @@ export const projects = [
     status: 'live',
     preview: { src: '/work/halopet/thumb.jpg', w: 1310, h: 1638, pos: '50% 50%' },
     lede: 'Home page design for HaloPet, an Australian online shop for everyday pet grooming, rest and play essentials.',
-    role: 'Web design',
+    role: 'Ecommerce web design',
     board: true,
     noHero: true,
     link: { href: 'https://halopetshop.com', label: 'Visit site' },
