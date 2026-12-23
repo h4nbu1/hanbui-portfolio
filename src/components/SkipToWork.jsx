@@ -17,10 +17,17 @@ export default function SkipToWork() {
     gsap.ticker.add(tick)
     return () => gsap.ticker.remove(tick)
   }, [])
-  const go = () => {
-    intro.skip?.()
+  const go = async () => {
     const w = document.querySelector('.work')
-    if (w) requestAnimationFrame(() => scroll.scrollTo(scroll.docTop(w)))
+    if (!w) return
+    const canvas = document.querySelector('.hero-canvas')
+    if (intro.skip && canvas) {
+      // the opening is still playing: fade the pictures out first, so they do not snap into place
+      await new Promise((r) => gsap.to(canvas, { opacity: 0, duration: 0.25, ease: 'power1.out', onComplete: r }))
+      intro.skip()
+      gsap.to(canvas, { opacity: 1, duration: 0.5, delay: 0.6 })
+    } else intro.skip?.()
+    await scroll.glide(scroll.docTop(w), 1.5)
   }
   return (
     <button type="button" className="skip-work" ref={el} onClick={go}>

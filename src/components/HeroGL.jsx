@@ -270,7 +270,7 @@ export default function HeroGL({ reduced }) {
 
     // the visitor can skip the opening (the "Selected work" button)
     intro.skip = () => {
-      if (phase === 'done') return
+      if (phase === 'done') return false
       timers.forEach(clearTimeout)
       timers.length = 0
       gsap.killTweensOf(title.current)
@@ -278,6 +278,7 @@ export default function HeroGL({ reduced }) {
       setPhase('done')
       intro.done = true
       scroll.unlock()
+      return true
     }
 
     // pointer

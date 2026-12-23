@@ -62,6 +62,20 @@ export const scroll = {
     } else if (this.lenis) this.lenis.scrollTo(y, { immediate })
     else window.scrollTo({ top: y, behavior: immediate ? 'instant' : 'smooth' })
   },
+  // a long, eased trip (the "Selected work" button): `target` itself moves smoothly, so the page never lurches at the start
+  glide(y, dur = 1.5) {
+    return new Promise((resolve) => {
+      if (this.virtual) {
+        gsap.killTweensOf(this)
+        gsap.to(this, { target: clamp(y, 0, this.limit), duration: dur, ease: 'pageSpread', onComplete: resolve })
+      } else if (this.lenis) {
+        this.lenis.scrollTo(y, { duration: dur, easing: (t) => 1 - Math.pow(1 - t, 3), onComplete: resolve })
+      } else {
+        window.scrollTo({ top: y, behavior: 'smooth' })
+        setTimeout(resolve, dur * 1000)
+      }
+    })
+  },
   toTop() {
     this.scrollTo(0, true)
   },
@@ -145,6 +159,7 @@ const onWheel = (e) => {
   if (e.deltaMode === 1) d *= 16
   else if (e.deltaMode === 2) d *= window.innerHeight
   e.preventDefault()
+  gsap.killTweensOf(scroll)
   if (scroll.wheelHook?.(e)) return
   scroll.target = clamp(scroll.target + d * WHEEL, 0, scroll.limit)
 }
@@ -154,6 +169,7 @@ const onKey = (e) => {
   const vh = window.innerHeight
   const s = { ArrowDown: 0.18 * vh, ArrowUp: -0.18 * vh, PageDown: 0.82 * vh, PageUp: -0.82 * vh, ' ': (e.shiftKey ? -0.82 : 0.82) * vh }[e.key]
   e.preventDefault()
+  gsap.killTweensOf(scroll)
   if (e.key === 'Home') scroll.target = 0
   else if (e.key === 'End') scroll.target = scroll.limit
   else scroll.target = clamp(scroll.target + s, 0, scroll.limit)
